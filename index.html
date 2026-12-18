@@ -1,0 +1,323 @@
+```html
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOE NSSET 2026–27 | National Skill Scholarship Entrance Test</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Sans Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            royal: '#1d4ed8',
+            surface: '#f8fafc'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'sans-serif'],
+            ml: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 34s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Live Notification Ticker -->
+  <div class="no-print bg-navy text-white text-xs py-2 overflow-hidden border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+      <span class="shrink-0 inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 font-bold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+        Live
+      </span>
+      <div class="overflow-hidden w-full">
+        <div id="live-ticker" class="ticker-track gap-12 whitespace-nowrap text-slate-200 font-medium"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button onclick="switchView('main')" class="flex items-center gap-3 text-left shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-navy to-royal flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm">
+          IOE
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-navy text-sm sm:text-base tracking-tight">IOE NSSET <span class="text-royal">2026–27</span></div>
+          <div class="text-[11px] text-slate-500 font-medium">IOE Consortium LLP • ISO 9001:2015</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#categories" onclick="switchView('main')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Categories</a>
+        <a href="#fees" onclick="switchView('main')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Fee &amp; Scholarships</a>
+        <a href="#notifications" onclick="switchView('main')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Notifications</a>
+        <button onclick="switchView('student')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition flex items-center gap-1.5">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          Student Portal
+        </button>
+        <button onclick="switchView('admin')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          Admin
+        </button>
+        <button onclick="openRegisterModal(categories[0].id)" class="ml-3 px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-800 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+          Register Now
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button onclick="openRegisterModal(categories[0].id)" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-bold">
+          Register
+        </button>
+        <button onclick="toggleMobileMenu()" class="p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold text-slate-700">
+      <a href="#categories" onclick="switchView('main'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-slate-100">10 Categories (കാറ്റഗറികൾ)</a>
+      <a href="#fees" onclick="switchView('main'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-slate-100">Fee &amp; Scholarships (ഫീസ് &amp; സ്കോളർഷിപ്പ്)</a>
+      <a href="#notifications" onclick="switchView('main'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-slate-100">Notifications (നോട്ടിഫിക്കേഷൻ)</a>
+      <button onclick="switchView('student'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-100 flex items-center gap-2">
+        <i data-lucide="graduation-cap" class="w-4 h-4 text-royal"></i> Student Login Portal
+      </button>
+      <button onclick="switchView('admin'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-100 flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-navy"></i> Admin Control Panel
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEW ==================== -->
+  <main id="view-main">
+
+    <!-- Executive Hero Section -->
+    <section class="relative overflow-hidden bg-navy text-white py-16 sm:py-24">
+      <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 32px 32px;"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-royal/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-semibold text-amber-300">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>IOE Consortium LLP • National Skill Assessment 2026–27</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            IOE National Skill Scholarship Entrance Test <span class="text-blue-400">(NSSET)</span>
+          </h1>
+          <p class="font-ml text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            IOE Consortium LLP-യുടെ <strong class="text-white">10 സ്പെഷ്യലൈസ്ഡ് സ്കിൽ ഇൻസ്റ്റിറ്റ്യൂട്ടുകളിലേക്ക്</strong> മികച്ച വിദ്യാർത്ഥികളെ കണ്ടെത്താനും, <strong class="text-amber-300">75%–100% വരെ ട്യൂഷൻ ഫീസ് സ്കോളർഷിപ്പോടെ</strong> പ്രൊഫഷണൽ കോഴ്സുകൾ പഠിക്കാനുമുള്ള ദേശീയ അഭിരുചി പരീക്ഷ.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openRegisterModal(categories[0].id)" class="px-6 py-3.5 rounded-xl bg-royal hover:bg-blue-600 text-white font-bold shadow-lg shadow-blue-900/40 transition flex items-center gap-2 text-sm sm:text-base">
+              ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക (Register Now)
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="switchView('student')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold transition flex items-center gap-2 text-sm sm:text-base">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              Student Login Portal
+            </button>
+          </div>
+        </div>
+
+        <!-- Executive Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="text-sm font-bold text-white">Examination Overview</span>
+              <span class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Admissions Open</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                <div class="text-slate-400 text-xs">Exam Pattern</div>
+                <div class="font-bold text-white mt-0.5">50 MCQs • 100 Marks</div>
+              </div>
+              <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                <div class="text-slate-400 text-xs">Duration</div>
+                <div class="font-bold text-white mt-0.5">60 Minutes</div>
+              </div>
+              <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                <div class="text-slate-400 text-xs">Negative Marking</div>
+                <div class="font-bold text-emerald-300 mt-0.5">No Negative Marks</div>
+              </div>
+              <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                <div class="text-slate-400 text-xs">Registration Fee</div>
+                <div class="font-bold text-amber-300 mt-0.5">₹499 – ₹999</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-300 flex items-center gap-2 pt-1">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Every participant receives a QR-Verified Certificate &amp; Skill Report.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Metrics Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center sm:text-left">
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">10</div>
+          <div class="text-xs sm:text-sm text-slate-400">Skill Categories</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">39+</div>
+          <div class="text-xs sm:text-sm text-slate-400">Affiliated Centres</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">ISO 9001:2015</div>
+          <div class="text-xs sm:text-sm text-slate-400">Certified Quality Standard</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-400">Since 2019</div>
+          <div class="text-xs sm:text-sm text-slate-400">MCA &amp; MSME Registered</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Examination Categories Grid -->
+    <section id="categories" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-royal text-xs font-bold border border-blue-200 uppercase tracking-wider">10 Specialized Institutes</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">10 എക്സാമിനേഷൻ കാറ്റഗറികൾ</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            ഏത് കാറ്റഗറിയിൽ ക്ലിക്ക് ചെയ്താലും സിലബസ്, പരീക്ഷാ രീതി, നേരിട്ടുള്ള രജിസ്ട്രേഷൻ സൗകര്യം എന്നിവ ലഭിക്കുന്നതാണ്.
+          </p>
+        </div>
+      </div>
+      <div id="categories-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- 3-Tier Fee Structure & Scholarship Slabs -->
+    <section id="fees" class="py-16 sm:py-20 bg-slate-100 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <!-- Pricing Cards -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Transparent Pricing</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy">ഫീസ് പ്ലാനുകൾ (₹499 – ₹999)</h2>
+            <p class="text-slate-600 text-sm sm:text-base">എല്ലാ പ്ലാനുകളിലും ഉറപ്പായ കോഴ്സ് ഫീസ് വൗച്ചറും QR-വെരിഫൈഡ് സർട്ടിഫിക്കറ്റും ഉൾപ്പെടുന്നു.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 items-stretch">
+            <!-- Basic Pass -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Basic Pass</div>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-navy">₹499</span>
+                  <span class="text-xs text-slate-500">/ 1 Category</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600">ഒരു പ്രത്യേക മേഖല മാത്രം ലക്ഷ്യം വെക്കുന്ന വിദ്യാർത്ഥികൾക്ക്.</p>
+                <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> 1 Category NSSET Exam</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> QR-Verified Certificate</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> Basic Skill Aptitude Report</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <strong>₹1,000</strong> Course Fee Voucher</li>
+                </ul>
+              </div>
+              <button onclick="openRegisterModal(categories[0].id, 'basic')" class="mt-7 w-full py-3 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-navy font-bold transition text-sm">
+                Select Basic Pass
+              </button>
+            </div>
+
+            <!-- Smart Combo -->
+            <div class="bg-navy text-white rounded-2xl p-6 sm:p-7 border-2 border-amber-400 shadow-xl flex flex-col justify-between relative">
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-extrabold text-[11px] px-3.5 py-1 rounded-full uppercase tracking-wider shadow">
+                Most Popular
+              </span>
+              <div>
+                <div class="text-xs font-bold text-blue-300 uppercase tracking-wider mt-1">Smart Combo</div>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-white">₹749</span>
+                  <span class="text-xs text-slate-300">/ 2 Categories</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-300">ഒന്നിലധികം കരിയർ മേഖലകളിൽ അഭിരുചി പരിശോധിക്കാൻ.</p>
+                <ul class="mt-6 space-y-3 text-sm text-slate-100">
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> <strong>2 Categories</strong> NSSET Exams</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> Detailed Career Analysis Report</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> 2-hr Live Orientation Workshop</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> <strong>₹2,000</strong> Course Fee Voucher</li>
+                </ul>
+              </div>
+              <button onclick="openRegisterModal(categories[0].id, 'smart')" class="mt-7 w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition text-sm">
+                Select Smart Combo
+              </button>
+            </div>
+
+            <!-- Pro Career Pass -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-royal uppercase tracking-wider">Pro Career Pass</div>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-navy">₹999</span>
+                  <span class="text-xs text-slate-500">/ Up to 3 Categories</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600">വിദഗ്ധ മെൻ്റർഷിപ്പും 1-on-1 കൗൺസിലിംഗും വേണ്ടവർക്ക്.</p>
+                <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <strong>Up to 3 Categories</strong></li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> 1-on-1 Career Counselling</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> Priority Scholarship Interview</li>
+                  <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <strong>₹3,000</strong> Course Fee Voucher</li>
+                </ul>
+              </div>
+              <button onclick="openRegisterModal(categories[0].id, 'pro')" class="mt-7 w-full py-3 rounded-xl bg-royal hover:bg-blue-800 text-white font-bold transition text-sm">
+                Select Pro Career Pass
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scholarship Slabs Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-navy">സ്കോളർഷിപ്പ് സ്ലാബുകൾ (Scholarship Slabs)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Applies to tuition fees only. Valid for 30–45 days after result declaration.</p>
+            </div>
+            <span class="self-start sm:self-center text-xs font-bold bg-emerald-50 text-emerald-700 border border-emer
